@@ -125,7 +125,7 @@ h1 {
 
   .links a {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 1rem;
     min-height: 56px;
     padding: 1.05rem 0.1rem;
@@ -158,10 +158,13 @@ h1 {
   }
 
   .link-arrow {
-    display: block;
+    display: flex;
     color: var(--accent);
-    font-size: 0.95rem;
     transition: transform 220ms ease;
+  }
+
+  .link-arrow svg {
+    display: block;
   }
 
   .links a:active .link-label,
