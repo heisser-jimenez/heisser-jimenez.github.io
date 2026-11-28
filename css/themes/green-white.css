@@ -1,14 +1,11 @@
 /* Theme */
 
-main {
-	background: #095c54;
-	color: #FAFAFA;
-}
-
-.icons-social a {
-	color: #FAFAFA;
-}
-
-.icons-social a svg path{
-	fill: #FAFAFA;
+:root {
+  --bg: #073f3a;
+  --bg-deep: #042924;
+  --text: #f3efe6;
+  --muted: rgba(243, 239, 230, 0.62);
+  --accent: #d4c09a;
+  --line: rgba(243, 239, 230, 0.16);
+  --shadow: rgba(2, 16, 14, 0.45);
 }
