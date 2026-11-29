@@ -1,0 +1,615 @@
+/* CV / résumé section — follows the hero's palette, type and hairlines */
+
+:root {
+  --body: rgba(243, 239, 230, 0.8);
+  --gutter: max(1.4rem, env(safe-area-inset-left));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Hero scroll hint */
+.scroll-hint {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  gap: 0.7rem;
+  margin-top: 2.5rem;
+  padding: 0.5rem 1rem;
+  color: var(--muted);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 200ms ease;
+}
+
+.scroll-hint-label {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  /* offset trailing letter-spacing so the word centers over the line */
+  margin-right: -0.28em;
+}
+
+.scroll-hint-track {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 44px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.scroll-hint-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 16px;
+  background: var(--accent);
+  animation: scroll-drip 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes scroll-drip {
+  0% { transform: translateY(-16px); }
+  70%, 100% { transform: translateY(44px); }
+}
+
+.scroll-hint:hover,
+.scroll-hint:focus-visible {
+  color: var(--text);
+}
+
+.scroll-hint:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.js.first-visit.is-ready .scroll-hint { animation-delay: 1100ms; }
+.js:not(.first-visit).is-ready .scroll-hint { animation-delay: 440ms; }
+
+@media (min-width: 900px) {
+  .identity {
+    position: relative;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    left: 7vw;
+    bottom: 2.25rem;
+    margin: 0;
+    padding: 0.5rem 0;
+    align-items: flex-start;
+  }
+
+  .scroll-hint-label {
+    margin-right: 0;
+  }
+
+  .scroll-hint-track {
+    margin-left: 0.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint-dot {
+    animation: none;
+    transform: translateY(14px);
+  }
+}
+
+/* Layout */
+:where(.cv) dl,
+:where(.cv) dd {
+  margin: 0;
+}
+
+.cv {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  padding: 1rem var(--gutter) 0;
+}
+
+.cv-section {
+  padding: 3.25rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.cv-section:first-child {
+  border-top: 0;
+}
+
+.cv-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.75rem;
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .cv {
+    padding-left: 8vw;
+    padding-right: 8vw;
+  }
+}
+
+@media (min-width: 900px) {
+  .cv {
+    padding: 2rem 7vw 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .cv-section {
+    display: grid;
+    grid-template-columns: minmax(10rem, 15rem) minmax(0, 50rem);
+    gap: 3rem;
+    padding: 5rem 0;
+  }
+
+  .cv-label {
+    position: sticky;
+    top: 2.5rem;
+    align-self: start;
+    margin: 0.55rem 0 0;
+  }
+}
+
+/* About */
+.cv-summary {
+  font-family: 'Fraunces', serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-size: clamp(1.45rem, 3.6vw, 2.1rem);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  max-width: 34ch;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  margin-top: 2.75rem;
+}
+
+@media (min-width: 900px) {
+  .stats {
+    gap: 2.5rem 3rem;
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.stat dd {
+  order: -1;
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(2rem, 6vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.stat-arrow {
+  color: var(--accent);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 300;
+  font-size: 0.6em;
+  vertical-align: 0.18em;
+}
+
+.stat dt {
+  margin-top: 0.7rem;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.stat-note {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Experience */
+.company h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3.4vw, 1.9rem);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.company-note {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.55em;
+  font-weight: 300;
+  letter-spacing: 0;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.company-meta {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.roles {
+  margin-top: 2rem;
+  border-left: 1px solid var(--line);
+  padding-left: 1.5rem;
+}
+
+.role {
+  position: relative;
+}
+
+.role + .role {
+  margin-top: 2.5rem;
+}
+
+.role::before {
+  content: '';
+  position: absolute;
+  left: calc(-1.5rem - 4px);
+  top: 0.45rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+}
+
+.role:first-child::before {
+  background: var(--accent);
+}
+
+.role-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.role-head h4 {
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.role-dates {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.role ul {
+  margin-top: 0.9rem;
+}
+
+.role ul li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--body);
+}
+
+.role ul li + li {
+  margin-top: 0.55rem;
+}
+
+.role ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 0.45rem;
+  height: 1px;
+  background: var(--muted);
+}
+
+/* Skills */
+.skill-group {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.skill-group:first-child {
+  padding-top: 0;
+}
+
+.skill-group dt {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.skill-group dd {
+  font-size: 0.98rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--body);
+}
+
+@media (min-width: 600px) {
+  .skill-group {
+    grid-template-columns: 10rem 1fr;
+    gap: 1.5rem;
+    align-items: baseline;
+  }
+}
+
+/* Education */
+.entries .entry {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.entries .entry:first-child {
+  padding-top: 0;
+}
+
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+}
+
+.entry-head h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.entry-meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.entry-sub {
+  margin-top: 0.3rem;
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: var(--body);
+}
+
+/* Languages */
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3.5rem;
+}
+
+.languages dt {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 1.25rem;
+}
+
+.languages dd {
+  margin-top: 0.2rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* Footer */
+.cv-footer {
+  padding: 4rem 0 max(2.5rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+
+.cv-footer-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(1.7rem, 5vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  max-width: 16ch;
+}
+
+.cv-footer-mail {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.6rem 0;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1rem;
+  border-bottom: 1px solid var(--accent);
+  overflow-wrap: anywhere;
+  transition: color 200ms ease;
+}
+
+.cv-footer-mail:hover,
+.cv-footer-mail:focus-visible {
+  color: var(--accent);
+}
+
+.cv-footer-mail:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.cv-footer-meta {
+  margin-top: 4rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .cv-footer {
+    padding: 6rem 0 3rem calc(min(15rem, 100%) + 3rem);
+  }
+}
+
+/* Scroll reveal */
+.js .cv-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js .cv-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .cv-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Language switch */
+.lang-switch {
+  display: none;
+}
+
+.js .lang-switch {
+  position: fixed;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  z-index: 15;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(4, 41, 36, 0.6);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.lang-switch button {
+  appearance: none;
+  min-width: 44px;
+  min-height: 36px;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: 500 0.72rem/1 'IBM Plex Sans', sans-serif;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 200ms ease, background-color 200ms ease;
+}
+
+.lang-switch button:hover {
+  color: var(--text);
+}
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bg-deep);
+  cursor: default;
+}
+
+.lang-switch button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (min-width: 900px) {
+  .js .lang-switch {
+    top: 1.75rem;
+    right: 1.75rem;
+  }
+}
+
+/* Soft crossfade while the copy swaps */
+.identity,
+.cv {
+  transition: opacity 180ms ease;
+}
+
+.lang-switching .identity,
+.lang-switching .cv {
+  opacity: 0;
+}
+
+/* Beyond work */
+.beyond-lead {
+  font-family: 'Fraunces', serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-size: clamp(1.3rem, 3vw, 1.65rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  max-width: 34ch;
+}
+
+.interests {
+  margin-top: 2.25rem;
+}
+
+.interest {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.interest-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.interest-body p {
+  font-size: 0.98rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--body);
+}
+
+.interest-body .places {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+@media (min-width: 600px) {
+  .interest {
+    grid-template-columns: 10rem 1fr;
+    gap: 1.5rem;
+    align-items: baseline;
+  }
+}
